@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Atlas — a local-first file manager and system dashboard for your computer.">
+  <title>Atlas · Local Workspace</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a5b4fc"/><stop offset="0.55" stop-color="#6366f1"/><stop offset="1" stop-color="#2dd4bf"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="18" fill="url(#brandGrad)"/>
+            <circle cx="32" cy="32" r="6.5" fill="#fff"/>
+            <ellipse cx="32" cy="32" rx="21" ry="9" fill="none" stroke="#fff" stroke-width="3.2" stroke-opacity=".92" transform="rotate(-28 32 32)"/>
+            <ellipse cx="32" cy="32" rx="21" ry="9" fill="none" stroke="#fff" stroke-width="3.2" stroke-opacity=".55" transform="rotate(38 32 32)"/>
+            <circle cx="49" cy="21" r="3.2" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Atlas</span>
+          <span class="brand-tag">Local workspace</span>
+        </span>
+        <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation" type="button"></button>
+      </div>
+
+      <nav class="side-scroll" id="side-scroll">
+        <div class="side-group">
+          <div class="side-label">Quick access</div>
+          <div class="side-list" id="quick-links"></div>
+        </div>
+        <div class="side-group">
+          <div class="side-label">Workspace</div>
+          <div class="side-list">
+            <a class="side-link" href="#/system" data-nav="system">
+              <span class="side-ic" data-static-icon="activity"></span>
+              <span class="side-txt">System</span>
+            </a>
+            <a class="side-link" href="#/trash" data-nav="trash">
+              <span class="side-ic" data-static-icon="trash"></span>
+              <span class="side-txt">Trash</span>
+              <span class="side-badge" id="trash-badge" hidden>0</span>
+            </a>
+          </div>
+        </div>
+        <div class="side-group">
+          <div class="side-label">Devices</div>
+          <div class="side-list" id="side-drives"></div>
+        </div>
+      </nav>
+
+      <div class="side-footer">
+        <div class="storage-card" id="storage-card"></div>
+      </div>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Close navigation" type="button" tabindex="-1"></button>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" type="button"></button>
+        <button class="command-trigger" id="command-trigger" type="button" aria-label="Jump to anything">
+          <span class="cmd-ic" data-static-icon="search"></span>
+          <span class="cmd-label">Jump to anything…</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+        <div class="topbar-right">
+          <div class="top-clock" id="clock" aria-hidden="true"></div>
+          <span class="local-pill" title="Atlas runs on this computer only."><i class="pulse-dot"></i>Local</span>
+          <button class="icon-btn theme-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme" type="button"></button>
+          <button class="icon-btn" id="shortcuts-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts" data-static-icon="keyboard" type="button"></button>
+          <button class="avatar" id="avatar-btn" aria-label="About Atlas" title="About Atlas" type="button">A</button>
+        </div>
+      </header>
+
+      <main class="view-root" id="view-root" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="preview-root"></div>
+  <div id="modal-root"></div>
+  <div id="menu-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-inner">
+      <span class="boot-logo">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <rect width="64" height="64" rx="18" fill="url(#brandGrad)"/>
+          <circle cx="32" cy="32" r="6.5" fill="#fff"/>
+          <ellipse cx="32" cy="32" rx="21" ry="9" fill="none" stroke="#fff" stroke-width="3.2" stroke-opacity=".92" transform="rotate(-28 32 32)"/>
+          <ellipse cx="32" cy="32" rx="21" ry="9" fill="none" stroke="#fff" stroke-width="3.2" stroke-opacity=".55" transform="rotate(38 32 32)"/>
+          <circle cx="49" cy="21" r="3.2" fill="#fff"/>
+        </svg>
+      </span>
+      <div class="boot-name">Atlas</div>
+      <div class="boot-sub" id="boot-sub">Waking up your local workspace…</div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Atlas needs JavaScript to manage files on this computer.</div>
+  </noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
